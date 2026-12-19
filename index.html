@@ -28,34 +28,35 @@ body{background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-
 @keyframes fade{to{opacity:0;visibility:hidden}}
 @keyframes shake{25%{transform:translate(-6px,5px)}60%{transform:translate(5px,-3px)}}
 
-body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:15px;line-height:1.85}
-.paper{max-width:1180px;margin:auto;padding:20px 20px 48px}
+body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:clamp(15px,1.05vw,17px);line-height:1.85}
+.paper{max-width:1360px;margin:auto;padding:20px clamp(18px,3vw,48px) 48px}
 .meta,figcaption,.byline,.kicker,.foot{font-family:"Noto Sans TC",system-ui,sans-serif}
-.meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:6px}
-.mast h1{text-align:center;font-size:clamp(40px,9vw,92px);font-weight:900;line-height:1.15;letter-spacing:.08em;margin:14px 0 8px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.mast h1{text-align:center;font-size:clamp(40px,8vw,112px);font-weight:900;line-height:1.15;letter-spacing:.08em;margin:14px 0 8px}
 .mast h1 b{color:var(--red)}
 .rule{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr)}
-.lead{grid-column:1/9;padding-right:28px;border-right:1px solid var(--ink)}
-.side{grid-column:9/13;padding-left:28px}
-.about{grid-column:1/9;padding:24px 28px 0 0;margin-top:32px;border-right:1px solid var(--ink);border-top:3px double var(--ink)}
-.notice{grid-column:9/13;padding:24px 0 0 28px;margin-top:32px;border-top:3px double var(--ink)}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--red)}
-.lead h2{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.25;margin:4px 0 12px}
-.about h2{font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.3;margin:4px 0 12px}
-h3{font-size:22px;font-weight:900;line-height:1.35;margin:4px 0 10px}
-.byline{font-size:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:16px}
+.lead{grid-column:1/8;padding-right:clamp(20px,2.5vw,40px);border-right:1px solid var(--ink)}
+.side{grid-column:8/13;padding-left:clamp(20px,2.5vw,40px)}
+.about{grid-column:1/8;padding:28px clamp(20px,2.5vw,40px) 0 0;margin-top:28px;border-right:1px solid var(--ink);border-top:3px double var(--ink)}
+.notice{grid-column:8/13;padding:28px 0 0 clamp(20px,2.5vw,40px);margin-top:28px;border-top:3px double var(--ink)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.lead h2,.about h2{font-size:clamp(30px,4vw,64px);font-weight:900;line-height:1.25;margin:4px 0 12px}
+h3{font-size:clamp(20px,1.6vw,28px);font-weight:900;line-height:1.35;margin:4px 0 10px}
+.byline{font-size:13px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:16px}
 .fig{margin:0 0 14px}
 .photo{aspect-ratio:3/4;background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);display:grid;place-items:center;color:#777;font:12px "Noto Sans TC",sans-serif;overflow:hidden}
-.lead .photo{aspect-ratio:3/2}
+.lead .photo,.about .photo{aspect-ratio:3/2}
 .photo img{width:100%;height:100%;object-fit:cover}
-figcaption{font-size:12px;line-height:1.5;color:#555;border-bottom:1px solid var(--ink);padding:4px 0}
-.body{columns:2;column-gap:28px;column-rule:1px solid #bbb;text-align:justify}
+figcaption{font-size:13px;line-height:1.5;color:#555;border-bottom:1px solid var(--ink);padding:4px 0}
+.body{columns:2;column-gap:clamp(20px,2.5vw,40px);column-rule:1px solid #bbb;text-align:justify}
 .body p:first-child::first-letter{float:left;font-size:3.4em;line-height:.95;font-weight:900;padding-right:8px}
+.side .story{display:grid;grid-template-columns:5fr 7fr;gap:clamp(16px,2vw,28px);align-items:start}
+.side .fig{margin:0}
 .side .story+.story{border-top:1px solid var(--ink);margin-top:24px;padding-top:24px}
 .two{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start}
 .box{border:2px solid var(--ink);padding:14px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;border-top:3px double var(--ink);margin-top:40px;padding-top:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;border-top:3px double var(--ink);margin-top:40px;padding-top:12px}
 .foot button{color:var(--ink);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
 .story{transition:opacity .6s,transform .6s ease-out}
 .story.wait{opacity:0;transform:translateY(60px)}
@@ -74,7 +75,7 @@ figcaption{font-size:12px;line-height:1.5;color:#555;border-bottom:1px solid var
 <div class="paper">
   <header class="mast">
     <div class="meta"><span>競選特刊 · 第三號</span><span id="date"></span></div>
-    <h1><b>3</b>號候選人報</h1>
+    <h1><b>3</b>號候選人</h1>
     <div class="rule"></div>
   </header>
   <main class="grid">
@@ -94,13 +95,20 @@ figcaption{font-size:12px;line-height:1.5;color:#555;border-bottom:1px solid var
 ​感謝 絲帝爾教練 與 賴美蕙老師 的熱情付出與專業指導！</p></div>
     </article>
     <aside class="side">
-      <article class="story"><div class="kicker">政見</div><h3>長輩有伴，家人放心</h3><figure class="fig"><div class="photo"><img src="2.png" alt="照片2" onerror="if(!this.t){this.t=1;this.src='2.jpg'}else this.replaceWith('2.png / 2.jpg')"></div></figure><p>推動共餐與關懷據點，讓長輩有伴、有照應。</p></article>
-      <article class="story"><div class="kicker">政見</div><h3>公園升級，課後有人顧</h3><figure class="fig"><div class="photo"><img src="3.png" alt="照片3" onerror="if(!this.t){this.t=1;this.src='3.jpg'}else this.replaceWith('3.png / 3.jpg')"></div></figure><p>改善公園設施，爭取更多課後照顧資源。</p></article>
+      <article class="story"><figure class="fig"><div class="photo"><img src="2.png" alt="照片2" onerror="if(!this.t){this.t=1;this.src='2.jpg'}else this.replaceWith('2.png / 2.jpg')"></div></figure><div><div class="kicker">政見</div><h3>67</h3><p>劉夫妻🫳🫴小子🧒正在和劉琦先生🧑‍🏫鬧矛盾💥🗣️劉夫妻小子最近在波波播課📱說了這個你和其他的六十七孩子有矛盾嗎🤬是的播課📱說了這個你和其他的六十七孩子有矛盾嗎🤬是的播課你有十七你認為誰是六七嗎？。</p></div></article>
+      <article class="story"><figure class="fig"><div class="photo"><img src="3.png" alt="照片3" onerror="if(!this.t){this.t=1;this.src='3.jpg'}else this.replaceWith('3.png / 3.jpg')"></div></figure><div><div class="kicker">政見</div><h3>?</h3><p>喔沒有這是我學弟。</p></div></article>
+          <article class="story"><figure class="fig"><div class="photo"><img src="6.png" alt="照片6" onerror="if(!this.t){this.t=1;this.src='6.jpg'}else this.replaceWith('6.png / 6.jpg')"></div></figure><div><div class="kicker">政見</div><h3>地下盃合法化</h3><p>沒有為什麼</p></div></article>
     </aside>
-    <article class="story about"><div class="two"><div class="photo"><img src="4.png" alt="照片4" onerror="if(!this.t){this.t=1;this.src='4.jpg'}else this.replaceWith('4.png / 4.jpg')"></div><div><div class="kicker">人物</div><h2>在地長大的王小明</h2><p>在地長大，熟悉鄉親的需要。（請換成候選人的經歷）</p></div></div></article>
-    <aside class="story notice"><div class="box"><div class="kicker">公告</div><h3>服務處</h3><figure class="fig"><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div></figure><p>地址：（請填寫）<br>電話：（請填寫）</p></div></aside>
+    <article class="story about">
+      <div class="kicker">人物</div>
+      <h2>正式錄取 Roblox 大學！</h2>
+      <div class="byline">我自己報導</div>
+      <figure class="fig"><div class="photo"><img src="4.png" alt="照片4" onerror="if(!this.t){this.t=1;this.src='4.jpg'}else this.replaceWith('4.png / 4.jpg')"></div><figcaption> Huss Huss Huss </figcaption></figure>
+      <div class="body"><p>經過全球最嚴格的資格審查與頂尖人才選拔，許睿軒憑藉卓越的智慧、非凡的領導能力及出眾的個人實力，成功脫穎而出。</p></div>
+    </article>
+    <aside class="story notice"><div class="box"><div class="kicker">公告</div><h3>服務處</h3><figure class="fig"><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div></figure><p>地址：903<br>電話：沒有</p></div></aside>
   </main>
-  <footer class="foot"><span>3號候選人報 · 競選特刊</span><button id="replay">再看一次蓋章</button></footer>
+  <footer class="foot"><span>3號候選人報 · 競選特刊</span><button id="replay"></button></footer>
 </div>
 <script>
 const intro=document.getElementById('intro'),vid=document.getElementById('vid');
