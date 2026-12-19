@@ -97,7 +97,7 @@ figcaption{font-size:13px;line-height:1.5;color:#555;border-bottom:1px solid var
     <aside class="side">
       <article class="story"><figure class="fig"><div class="photo"><img src="2.png" alt="照片2" onerror="if(!this.t){this.t=1;this.src='2.jpg'}else this.replaceWith('2.png / 2.jpg')"></div></figure><div><div class="kicker">政見</div><h3>67</h3><p>劉夫妻🫳🫴小子🧒正在和劉琦先生🧑‍🏫鬧矛盾💥🗣️劉夫妻小子最近在波波播課📱說了這個你和其他的六十七孩子有矛盾嗎🤬是的播課📱說了這個你和其他的六十七孩子有矛盾嗎🤬是的播課你有十七你認為誰是六七嗎？。</p></div></article>
       <article class="story"><figure class="fig"><div class="photo"><img src="3.png" alt="照片3" onerror="if(!this.t){this.t=1;this.src='3.jpg'}else this.replaceWith('3.png / 3.jpg')"></div></figure><div><div class="kicker">政見</div><h3>!</h3><p>喔沒有這是我學弟。</p></div></article>
-          <article class="story"><figure class="fig"><div class="photo"><img src="6.png" alt="照片6" onerror="if(!this.t){this.t=1;this.src='6.jpg'}else this.replaceWith('6.png / 6.jpg')"></div></figure><div><div class="kicker">政見</div><h3>地下盃合法化</h3><p>沒有為什麼</p></div></article>
+          <article class="story"><figure class="fig"><div class="photo"><img src="6.png" alt="照片6" onerror="if(!this.t){this.t=1;this.src='6.jpg'}else this.replaceWith('6.png / 6.jpg')"></div></figure><div><div class="kicker">政見</div><h3>投我</h3><p>沒有為什麼</p></div></article>
     </aside>
     <article class="story about">
       <div class="kicker">人物</div>
@@ -135,7 +135,7 @@ document.getElementById('date').textContent=new Date().toLocaleDateString('zh-TW
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
   const rows=document.querySelectorAll('.story');
   rows.forEach(r=>r.classList.add('wait'));
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('wait',!e.isIntersecting&&e.boundingClientRect.top>0)),{rootMargin:'0px 0px -10% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<=0){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
   window.startReveal=()=>rows.forEach(r=>io.observe(r));
 }
 </script>
