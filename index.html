@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3號候選人</title>
-<meta name="claude:search" content="三號候選人的競選網頁。開場有紅色的 3 號章直接蓋下，再放大進入主頁，主頁是白底極簡版面，照片與文字左右交錯，介紹政見、經歷與聯絡方式。">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="claude:search" content="三號候選人的競選網頁。開場播放影片後蓋上紅色 3 號，再放大進主頁；主頁是報紙版面，有頭條政見、人物介紹與服務處公告。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#c8161d;--paper:#fff;--ink:#1d1a1a;--soft:#f6eeee;--gold:#ffd23f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
@@ -28,21 +28,39 @@ body{background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-
 @keyframes fade{to{opacity:0;visibility:hidden}}
 @keyframes shake{25%{transform:translate(-6px,5px)}60%{transform:translate(5px,-3px)}}
 
-body{font-family:Helvetica,Arial,"Noto Sans TC",sans-serif;font-size:12px;letter-spacing:.04em}
-footer button{color:var(--ink);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
-h1{padding-top:24px;font-size:12px;text-align:center;font-weight:700}
-main{max-width:1280px;margin:auto;padding:32px 16px 60px}
-.top{text-align:center;margin-bottom:48px}
-section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,48px);align-items:center;margin-bottom:48px}
-section:nth-of-type(even) .photo{order:2}
-.photo{aspect-ratio:4/5;background:#f2f2f2;display:grid;place-items:center;color:#888;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-h2{font-size:clamp(16px,3vw,24px);margin-bottom:8px}
-section p{font-size:clamp(13px,2vw,16px)}
-footer{text-align:center;padding:24px 16px 40px}
-.photo,.text{transition:opacity .6s,transform .6s ease-out}
-section.wait>*{opacity:0;transform:translateY(80px)}
-section.wait>.text{transition-delay:.12s}
+body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:15px;line-height:1.85}
+.paper{max-width:1180px;margin:auto;padding:20px 20px 48px}
+.meta,figcaption,.byline,.kicker,.foot{font-family:"Noto Sans TC",system-ui,sans-serif}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.mast h1{text-align:center;font-size:clamp(40px,9vw,92px);font-weight:900;line-height:1.15;letter-spacing:.08em;margin:14px 0 8px}
+.mast h1 b{color:var(--red)}
+.rule{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr)}
+.lead{grid-column:1/9;padding-right:28px;border-right:1px solid var(--ink)}
+.side{grid-column:9/13;padding-left:28px}
+.about{grid-column:1/9;padding:24px 28px 0 0;margin-top:32px;border-right:1px solid var(--ink);border-top:3px double var(--ink)}
+.notice{grid-column:9/13;padding:24px 0 0 28px;margin-top:32px;border-top:3px double var(--ink)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.lead h2{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.25;margin:4px 0 12px}
+.about h2{font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.3;margin:4px 0 12px}
+h3{font-size:22px;font-weight:900;line-height:1.35;margin:4px 0 10px}
+.byline{font-size:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:16px}
+.fig{margin:0 0 14px}
+.photo{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#ececec 0 8px,#f6f6f6 8px 16px);display:grid;place-items:center;color:#777;font:12px "Noto Sans TC",sans-serif;overflow:hidden}
+.lead .photo{aspect-ratio:3/2}
+.about .photo{aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+figcaption{font-size:12px;line-height:1.5;color:#555;border-bottom:1px solid var(--ink);padding:4px 0}
+.body{columns:2;column-gap:28px;column-rule:1px solid #bbb;text-align:justify}
+.body p:first-child::first-letter{float:left;font-size:3.4em;line-height:.95;font-weight:900;padding-right:8px}
+.side .story+.story{border-top:1px solid var(--ink);margin-top:24px;padding-top:24px}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start}
+.box{border:2px solid var(--ink);padding:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;border-top:3px double var(--ink);margin-top:40px;padding-top:12px}
+.foot button{color:var(--ink);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+.story{transition:opacity .6s,transform .6s ease-out}
+.story.wait{opacity:0;transform:translateY(60px)}
+@media (max-width:800px){.lead,.side,.about,.notice{grid-column:1/-1;padding:0;border:0}.about,.notice{margin-top:28px;padding-top:20px;border-top:3px double var(--ink)}.side{margin-top:28px}.body{columns:1}.two{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
@@ -54,14 +72,37 @@ section.wait>.text{transition-delay:.12s}
   </div>
 </div>
 
-<main id="list">
-  <section><div class="photo"><img src="1.png" alt="照片1" onerror="if(!this.t){this.t=1;this.src='1.jpg'}else this.replaceWith('1.png / 1.jpg')"></div><div class="text"><h2>道路與照明</h2><p>修補坑洞、增設路燈，讓回家的路更安全。</p></div></section>
-  <section><div class="photo"><img src="2.png" alt="照片2" onerror="if(!this.t){this.t=1;this.src='2.jpg'}else this.replaceWith('2.png / 2.jpg')"></div><div class="text"><h2>長輩照顧</h2><p>推動共餐與關懷據點，讓長輩有伴、有照應。</p></div></section>
-  <section><div class="photo"><img src="3.png" alt="照片3" onerror="if(!this.t){this.t=1;this.src='3.jpg'}else this.replaceWith('3.png / 3.jpg')"></div><div class="text"><h2>孩子與家庭</h2><p>改善公園設施，爭取更多課後照顧資源。</p></div></section>
-  <section><div class="photo"><img src="4.png" alt="照片4" onerror="if(!this.t){this.t=1;this.src='4.jpg'}else this.replaceWith('4.png / 4.jpg')"></div><div class="text"><h2>關於我</h2><p>在地長大，熟悉鄉親的需要。（請換成候選人的經歷）</p></div></section>
-  <section><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div><div class="text"><h2>服務處</h2><p>地址：（請填寫）<br>電話：（請填寫）</p></div></section>
-</main>
-<footer><button id="replay">再看一次蓋章</button></footer>
+<div class="paper">
+  <header class="mast">
+    <div class="meta"><span>競選特刊 · 第三號</span><span id="date"></span></div>
+    <h1><b>3</b>號候選人報</h1>
+    <div class="rule"></div>
+  </header>
+  <main class="grid">
+    <article class="story lead">
+      <div class="kicker">候選人頭條</div>
+      <h2>115 年總統盃第五名🥊✨</h2>
+      <div class="byline">土庫國中學校貼文 報導 ｜總統盃 </div>
+      <figure class="fig"><div class="photo"><img src="1.png" alt="照片1" onerror="if(!this.t){this.t=1;this.src='1.jpg'}else this.replaceWith('1.png / 1.jpg')"></div><figcaption>來源許睿軒給我的</figcaption></figure>
+      <div class="body"><p>堅持到底、永不放棄。</p><p>睿軒非科班出身，
+以社團學員身份挑戰各路好手。
+憑藉著平日裡苦練不輟的毅力與韌性，
+他一路過關斬將，挺進十二強，
+到最終奪得全國第五名的佳績！
+雖然這次遺憾止步四強，
+但這份「堅持到底、永不放棄」的精神，
+絕對值得全校師生最熱烈的掌聲！
+​感謝 絲帝爾教練 與 賴美蕙老師 的熱情付出與專業指導！</p></div>
+    </article>
+    <aside class="side">
+      <article class="story"><div class="kicker">政見</div><h3>長輩有伴，家人放心</h3><figure class="fig"><div class="photo"><img src="2.png" alt="照片2" onerror="if(!this.t){this.t=1;this.src='2.jpg'}else this.replaceWith('2.png / 2.jpg')"></div></figure><p>推動共餐與關懷據點，讓長輩有伴、有照應。</p></article>
+      <article class="story"><div class="kicker">政見</div><h3>公園升級，課後有人顧</h3><figure class="fig"><div class="photo"><img src="3.png" alt="照片3" onerror="if(!this.t){this.t=1;this.src='3.jpg'}else this.replaceWith('3.png / 3.jpg')"></div></figure><p>改善公園設施，爭取更多課後照顧資源。</p></article>
+    </aside>
+    <article class="story about"><div class="two"><div class="photo"><img src="4.png" alt="照片4" onerror="if(!this.t){this.t=1;this.src='4.jpg'}else this.replaceWith('4.png / 4.jpg')"></div><div><div class="kicker">人物</div><h2>在地長大的王小明</h2><p>在地長大，熟悉鄉親的需要。（請換成候選人的經歷）</p></div></div></article>
+    <aside class="story notice"><div class="box"><div class="kicker">公告</div><h3>服務處</h3><figure class="fig"><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div></figure><p>地址：（請填寫）<br>電話：（請填寫）</p></div></aside>
+  </main>
+  <footer class="foot"><span>3號候選人報 · 競選特刊</span><button id="replay">再看一次蓋章</button></footer>
+</div>
 <script>
 const intro=document.getElementById('intro'),vid=document.getElementById('vid');
 let started=false;
@@ -83,8 +124,9 @@ document.getElementById('replay').onclick=()=>{
   vid.currentTime=0;
   vid.play().catch(go);
 };
+document.getElementById('date').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
-  const rows=document.querySelectorAll('section');
+  const rows=document.querySelectorAll('.story');
   rows.forEach(r=>r.classList.add('wait'));
   const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('wait',!e.isIntersecting&&e.boundingClientRect.top>0)),{rootMargin:'0px 0px -10% 0px'});
   window.startReveal=()=>rows.forEach(r=>io.observe(r));
