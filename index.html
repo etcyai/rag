@@ -106,7 +106,7 @@ figcaption{font-size:13px;line-height:1.5;color:#555;border-bottom:1px solid var
       <figure class="fig"><div class="photo"><img src="4.png" alt="照片4" onerror="if(!this.t){this.t=1;this.src='4.jpg'}else this.replaceWith('4.png / 4.jpg')"></div><figcaption> Huss Huss Huss </figcaption></figure>
       <div class="body"><p>經過全球最嚴格的資格審查與頂尖人才選拔，許睿軒憑藉卓越的智慧、非凡的領導能力及出眾的個人實力，成功脫穎而出。</p></div>
     </article>
-    <aside class="story notice"><div class="box"><div class="kicker">公告</div><h3>服務處</h3><figure class="fig"><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div></figure><p>地址：903<br>電話：沒有</p></div></aside>
+    <aside class="story notice"><div class="box"><div class="kicker">選舉</div><h3>公告</h3><figure class="fig"><div class="photo"><img src="5.png" alt="照片5" onerror="if(!this.t){this.t=1;this.src='5.jpg'}else this.replaceWith('5.png / 5.jpg')"></div></figure><p>地址：903<br>電話：沒有</p></div></aside>
   </main>
   <footer class="foot"><span>3號候選人報 · 競選特刊</span><button id="replay"></button></footer>
 </div>
@@ -122,6 +122,12 @@ vid.addEventListener('ended',go);
 vid.addEventListener('error',go);
 vid.play().catch(go);
 setTimeout(()=>{if(vid.currentTime===0)go()},6000);
+intro.addEventListener('click',()=>{
+  started=true;
+  vid.pause();
+  intro.style.display='none';
+  setTimeout(()=>window.startReveal&&window.startReveal(),150);
+});
 document.getElementById('replay').onclick=()=>{
   scrollTo(0,0);
   started=false;
